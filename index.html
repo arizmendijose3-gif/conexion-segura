@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#050a15">
+
+    <meta name="description"
+          content="Conexión Segura. Revista educativa sobre seguridad digital.">
+
+    <title>Conexión Segura | Revista Digital</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <div class="fondo-tecnologico"></div>
+
+    <header class="encabezado">
+
+        <div class="marca">
+
+            <div class="logo">🛡️</div>
+
+            <div>
+                <h1>CONEXIÓN SEGURA</h1>
+                <p>Tu seguridad comienza contigo</p>
+            </div>
+
+        </div>
+
+        <div class="edicion">
+            EDICIÓN ESPECIAL · 2026
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="presentacion">
+
+            <span class="etiqueta">
+                REVISTA DIGITAL EDUCATIVA
+            </span>
+
+            <h2>Descubre un mundo digital seguro</h2>
+
+            <p>
+                Infórmate, protégete y navega con responsabilidad.
+            </p>
+
+        </section>
+
+        <section class="escenario">
+
+            <div id="revista">
+
+                <!-- 01 PORTADA -->
+
+                <div class="pagina" data-density="hard">
+                    <img src="img/portada.png"
+                         alt="Portada de Conexión Segura">
+                </div>
+
+                <!-- 02 ÍNDICE -->
+
+                <div class="pagina pagina-indice">
+
+                    <img src="img/indice.png"
+                         alt="Índice de la revista">
+
+                    <div class="enlaces-indice">
+
+                        <button onclick="irPagina(2)"
+                                aria-label="Introducción"></button>
+
+                        <button onclick="irPagina(3)"
+                                aria-label="Contraseñas seguras"></button>
+
+                        <button onclick="irPagina(4)"
+                                aria-label="Phishing"></button>
+
+                        <button onclick="irPagina(5)"
+                                aria-label="Privacidad digital"></button>
+
+                        <button onclick="irPagina(6)"
+                                aria-label="Ciberacoso"></button>
+
+                        <button onclick="irPagina(7)"
+                                aria-label="Noticias digitales"></button>
+
+                        <button onclick="irPagina(9)"
+                                aria-label="Recomendaciones"></button>
+
+                        <button onclick="irPagina(10)"
+                                aria-label="Conclusión"></button>
+
+                    </div>
+
+                </div>
+
+                <!-- 03 INTRODUCCIÓN -->
+
+                <div class="pagina">
+                    <img src="img/introduccion.png"
+                         alt="Introducción a la seguridad digital">
+                </div>
+
+                <!-- 04 CONTRASEÑAS -->
+
+                <div class="pagina">
+                    <img src="img/contrasenas.png"
+                         alt="Contraseñas seguras">
+                </div>
+
+                <!-- 05 PHISHING -->
+
+                <div class="pagina">
+                    <img src="img/phishing.png"
+                         alt="Phishing y fraudes digitales">
+                </div>
+
+                <!-- 06 PRIVACIDAD -->
+
+                <div class="pagina">
+                    <img src="img/privacidad.png"
+                         alt="Privacidad digital">
+                </div>
+
+                <!-- 07 CIBERACOSO -->
+
+                <div class="pagina">
+                    <img src="img/ciberacoso.png"
+                         alt="Ciberacoso">
+                </div>
+
+                <!-- 08 NOTICIA 1 -->
+
+                <div class="pagina">
+                    <img src="img/noticia1.png"
+                         alt="Primera noticia">
+                </div>
+
+                <!-- 09 NOTICIA 2 -->
+
+                <div class="pagina">
+                    <img src="img/noticia2.png"
+                         alt="Segunda noticia">
+                </div>
+
+                <!-- 10 RECOMENDACIONES -->
+
+                <div class="pagina">
+                    <img src="img/recomendaciones.png"
+                         alt="Recomendaciones">
+                </div>
+
+                <!-- 11 CONCLUSIÓN -->
+
+                <div class="pagina">
+                    <img src="img/conclusion.png"
+                         alt="Conclusión">
+                </div>
+
+                <!-- 12 CONTRAPORTADA -->
+
+                <div class="pagina" data-density="hard">
+                    <img src="img/contraportada.png"
+                         alt="Contraportada">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTROLES PRINCIPALES -->
+
+        <nav class="controles" aria-label="Navegación de la revista">
+
+            <button id="inicio" title="Portada">
+                ⏮
+            </button>
+
+            <button id="anterior">
+                ❮ Anterior
+            </button>
+
+            <div class="informacion-pagina">
+
+                <span id="contador" aria-live="polite">
+                    Página 1 de 12
+                </span>
+
+                <div class="barra-progreso">
+                    <div id="progreso"></div>
+                </div>
+
+            </div>
+
+            <button id="siguiente">
+                Siguiente ❯
+            </button>
+
+            <button id="final" title="Contraportada">
+                ⏭
+            </button>
+
+        </nav>
+
+        <!-- HERRAMIENTAS ADICIONALES -->
+
+        <div class="herramientas">
+
+            <label for="selectorPagina">Ir a:</label>
+
+            <select id="selectorPagina">
+
+                <option value="0">01 - Portada</option>
+                <option value="1">02 - Índice</option>
+                <option value="2">03 - Introducción</option>
+                <option value="3">04 - Contraseñas</option>
+                <option value="4">05 - Phishing</option>
+                <option value="5">06 - Privacidad</option>
+                <option value="6">07 - Ciberacoso</option>
+                <option value="7">08 - Primera noticia</option>
+                <option value="8">09 - Segunda noticia</option>
+                <option value="9">10 - Recomendaciones</option>
+                <option value="10">11 - Conclusión</option>
+                <option value="11">12 - Contraportada</option>
+
+            </select>
+
+            <button id="zoom">
+                🔍 Ampliar lectura
+            </button>
+
+            <button id="pantalla">
+                ⛶ Pantalla completa
+            </button>
+
+        </div>
+
+        <div class="ayuda">
+
+            Desliza las hojas, arrastra sus esquinas
+            o utiliza los botones para navegar.
+
+        </div>
+
+    </main>
+
+    <!-- VISOR DE LECTURA AMPLIADA -->
+
+    <dialog id="visor" class="visor">
+
+        <div class="barra-visor">
+
+            <button id="zoomAnterior"
+                    aria-label="Página anterior">❮</button>
+
+            <button id="reducir"
+                    aria-label="Reducir zoom">−</button>
+
+            <span id="nivelZoom">100%</span>
+
+            <button id="aumentar"
+                    aria-label="Aumentar zoom">+</button>
+
+            <button id="zoomSiguiente"
+                    aria-label="Página siguiente">❯</button>
+
+            <button id="cerrarZoom"
+                    aria-label="Cerrar visor">✕</button>
+
+        </div>
+
+        <div class="contenido-visor">
+
+            <img id="imagenZoom"
+                 alt="Página ampliada">
+
+        </div>
+
+    </dialog>
+
+    <footer>
+
+        <h3>CONEXIÓN SEGURA</h3>
+
+        <p>Proyecto escolar · Primero V · 2026</p>
+
+        <p>Revista educativa sobre seguridad digital</p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+
+    <script src="js/revista.js"></script>
+
+</body>
+
+</html>

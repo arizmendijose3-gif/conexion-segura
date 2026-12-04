@@ -1,0 +1,485 @@
+/* ==================================
+   CONEXIÓN SEGURA - DISEÑO GENERAL
+================================== */
+
+:root {
+    --fondo: #050a15;
+    --azul: #2563eb;
+    --cian: #00d9ff;
+    --violeta: #7c3aed;
+    --blanco: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* FONDO TECNOLÓGICO */
+
+.fondo-tecnologico {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background: radial-gradient(
+        ellipse at 50% 35%,
+        #173a70,
+        #0a1830 40%,
+        #050a15 75%
+    );
+}
+
+.fondo-tecnologico::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            #00d9ff08 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #00d9ff08 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 5%;
+    background: #050a15dd;
+    border-bottom: 1px solid #00d9ff40;
+    backdrop-filter: blur(12px);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    font-size: 38px;
+    filter: drop-shadow(0 0 10px #00d9ff);
+}
+
+.marca h1 {
+    font-size: 23px;
+    letter-spacing: 2px;
+    color: var(--cian);
+}
+
+.marca p {
+    font-size: 12px;
+    color: #b6c9e6;
+    margin-top: 5px;
+}
+
+.edicion {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #b6c9e6;
+}
+
+/* PRESENTACIÓN */
+
+.presentacion {
+    text-align: center;
+    padding: 20px 12px 12px;
+}
+
+.etiqueta {
+    display: inline-block;
+    color: var(--cian);
+    background: #00d9ff12;
+    border: 1px solid #00d9ff50;
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.presentacion h2 {
+    font-size: clamp(18px, 3vw, 30px);
+    margin: 12px 0;
+}
+
+.presentacion p {
+    color: #b6c9e6;
+    font-size: 13px;
+}
+
+/* REVISTA */
+
+.escenario {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 8px;
+}
+
+#revista {
+    margin: auto;
+    filter: drop-shadow(
+        0 20px 25px #00000099
+    );
+}
+
+.pagina {
+    position: relative;
+    overflow: hidden;
+    background: white;
+    padding: 0;
+}
+
+.pagina img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+/* ÍNDICE INTERACTIVO */
+
+.enlaces-indice {
+    position: absolute;
+    top: 17.2%;
+    left: 7%;
+    width: 88%;
+    height: 49%;
+    display: grid;
+    grid-template-rows: repeat(8, 1fr);
+    z-index: 10;
+}
+
+.enlaces-indice button {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.enlaces-indice button:hover,
+.enlaces-indice button:focus-visible {
+    background: #00d9ff20;
+    border-color: var(--cian);
+    box-shadow: 0 0 12px var(--cian);
+}
+
+/* CONTROLES */
+
+.controles,
+.herramientas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    width: fit-content;
+    max-width: 96%;
+    margin: 15px auto;
+    padding: 12px;
+    background: #0a1930dd;
+    border: 1px solid #00d9ff35;
+    border-radius: 14px;
+}
+
+.controles button,
+.herramientas button,
+.barra-visor button {
+    padding: 11px 15px;
+    color: white;
+    background: linear-gradient(
+        145deg,
+        #17365c,
+        #10213d
+    );
+    border: 1px solid #2d5683;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.controles button:hover,
+.herramientas button:hover,
+.barra-visor button:hover {
+    background: var(--azul);
+    border-color: var(--cian);
+    box-shadow: 0 0 12px #00d9ff55;
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--cian);
+    outline-offset: 2px;
+}
+
+/* CONTADOR Y PROGRESO */
+
+.informacion-pagina {
+    min-width: 130px;
+    text-align: center;
+    padding: 0 8px;
+}
+
+#contador {
+    font-size: 13px;
+    color: #d5e8ff;
+}
+
+.barra-progreso {
+    height: 4px;
+    margin-top: 8px;
+    background: #263d5a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progreso {
+    height: 100%;
+    width: 8.33%;
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #00d9ff
+    );
+    transition: width 0.5s;
+}
+
+/* HERRAMIENTAS */
+
+.herramientas label {
+    font-size: 13px;
+    color: #b6c9e6;
+}
+
+.herramientas select {
+    padding: 10px;
+    background: #10213d;
+    color: white;
+    border: 1px solid #2d5683;
+    border-radius: 8px;
+    font-size: 13px;
+    max-width: 100%;
+}
+
+/* VISOR DE ZOOM */
+
+.visor {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: none;
+    background: #030712;
+    color: white;
+    overflow: hidden;
+}
+
+.visor[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.visor::backdrop {
+    background: #000000dd;
+}
+
+.barra-visor {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    background: #0a1930;
+    border-bottom: 1px solid #00d9ff50;
+}
+
+.barra-visor button {
+    min-width: 40px;
+    min-height: 40px;
+    font-size: 18px;
+}
+
+#nivelZoom {
+    min-width: 50px;
+    text-align: center;
+    color: var(--cian);
+    font-size: 14px;
+}
+
+#cerrarZoom {
+    background: #991b1b;
+    border-color: #ef4444;
+}
+
+.contenido-visor {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px;
+    text-align: center;
+    overscroll-behavior: contain;
+}
+
+#imagenZoom {
+    display: block;
+    height: auto;
+    max-width: none;
+    margin: 0 auto;
+    box-shadow: 0 0 25px #00000088;
+}
+
+/* AYUDA Y PIE DE PÁGINA */
+
+.ayuda {
+    text-align: center;
+    font-size: 12px;
+    color: #91a7c7;
+    padding: 10px 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px 15px;
+    margin-top: 12px;
+    border-top: 1px solid #00d9ff20;
+}
+
+footer h3 {
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--cian);
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #91a7c7;
+    font-size: 11px;
+    margin: 5px 0;
+}
+
+/* ==================================
+   DISEÑO PARA CELULARES
+================================== */
+
+@media (max-width: 600px) {
+
+    .encabezado {
+        justify-content: center;
+        padding: 12px;
+    }
+
+    .marca {
+        gap: 8px;
+    }
+
+    .marca h1 {
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+
+    .marca p {
+        font-size: 10px;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    .edicion {
+        display: none;
+    }
+
+    .presentacion {
+        padding: 12px 10px 8px;
+    }
+
+    .presentacion p {
+        font-size: 11px;
+    }
+
+    .etiqueta {
+        font-size: 9px;
+    }
+
+    .escenario {
+        padding: 6px 3px;
+    }
+
+    .controles,
+    .herramientas {
+        gap: 6px;
+        padding: 8px;
+        margin: 10px auto;
+    }
+
+    .controles button,
+    .herramientas button {
+        font-size: 11px;
+        padding: 10px 8px;
+        min-height: 40px;
+    }
+
+    .informacion-pagina {
+        min-width: 85px;
+        padding: 0 3px;
+    }
+
+    #contador {
+        font-size: 10px;
+    }
+
+    .herramientas select {
+        font-size: 12px;
+    }
+
+    .barra-visor {
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .barra-visor button {
+        min-width: 35px;
+        padding: 8px;
+    }
+
+    .ayuda {
+        font-size: 10px;
+    }
+
+}
